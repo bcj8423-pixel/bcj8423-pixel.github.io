@@ -74,7 +74,6 @@ html[lang="ko"] .name-sub { font: italic 400 clamp(1.5rem, 3.2vw, 2.75rem)/1.2 "
 .hero-media { grid-area: media; align-self: end; width: 100%; overflow: hidden; }
 .hero-media picture { display: block; background: #c4beb7; }
 .hero-media img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 49% 50%; }
-.hero-media figcaption { margin-top: .45rem; color: var(--muted); font: 400 .8125rem/1.5 var(--sans); }
 .hero-info { grid-area: info; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-self: end; gap: clamp(1rem, 2vw, 2rem); }
 .hero-meta, .hero-links { border-top: 1px solid var(--ink); padding-top: .8rem; }
 .hero-meta { color: var(--muted); font-size: .9375rem; line-height: 1.55; }
@@ -160,7 +159,6 @@ footer { background: var(--ink); color: var(--paper); font-size: .875rem; }
   .name-sub { margin-top: .25rem; text-align: right; }
   .hero-media { width: auto; margin-inline: calc(-1 * var(--gutter)); }
   .hero-media img { aspect-ratio: 4/3; object-position: 50% 45%; }
-  .hero-media figcaption { margin-inline: var(--gutter); }
   .hero-info { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: .85rem; }
   .hero-meta, .hero-links { font-size: .875rem; }
   .hero-links { gap: 0; padding-top: .1rem; }
@@ -226,7 +224,6 @@ footer { background: var(--ink); color: var(--paper); font-size: .875rem; }
         <source media="(max-width: 760px)" srcset="motion-study-mobile.webp" width="896" height="672">
         <img src="motion-study.webp" width="1120" height="1400" fetchpriority="high" data-alt="motion_alt" alt="Layered silhouettes follow a figure rising from a chair.">
       </picture>
-      <figcaption data-k="motion_caption">AI-generated image · Long exposure study</figcaption>
     </figure>
     <div class="hero-info">
       <div class="hero-meta">
@@ -394,7 +391,6 @@ const I18N = {
   en:{
     brand:"Byeong Cheol Cho",
     motion_alt:"Layered silhouettes follow a figure rising from a chair.",
-    motion_caption:"AI-generated image · Long exposure study",
     nav_cv:"CV", cv_short:"CV (PDF)", cv_long:"Curriculum Vitae (PDF)",
     nav_about:"About", nav_research:"Research", nav_pubs:"Publications", nav_teaching:"Teaching", nav_contact:"Contact",
     role:"Postdoctoral Researcher · Self-Identity & Correctional Rehabilitation",
@@ -404,8 +400,8 @@ const I18N = {
     chip2:"SSK Research Group · Generative-AI User Vulnerability",
     eb_about:"About",
     h_about:"People can change.",
-    about1:"What gives a person the strength to stand again? A man serving time once told me, “Once I'm out, I'll never get another chance.” Wrongdoing has to carry consequences. But punishment alone does not stop reoffending, and when a person breaks again, the cost is borne by another victim. Reducing reoffending is not leniency; it is how we protect everyone. The strongest predictor of reoffending is the unchanged environment people return to after release. And yet some rise again from the very same place. I believe that force is identity — the answer each of us gives to the question of who we are.",
-    about2:"My six years at the Korean Institute of Criminology and Justice were where I tested that conviction, against both data and the people I met — analyzing court records and correctional data, and sitting with incarcerated people and young offenders. In my doctoral work I found that identity holds firm even within a life of crime: a negative identity is not mere disorder but an organized identity in its own right. If it is that solid, perhaps it can also be rebuilt in another direction. My focus has since moved from describing identity to changing it, and I am extending that question into juvenile reformatories — asking not “stop offending” but “who do you want to become?”",
+    about1:"A man I met in prison once told me, “Once I'm out, I'll never get another chance.” Many people return from prison to the same pressures they faced before. What helps some of them build a different life? Holding people accountable for the harm they have caused is essential. Preventing further harm also means understanding how people change. I study the role of identity in that change, particularly how people’s sense of who they are shapes the futures they can imagine.",
+    about2:"During my six years at the Korean Institute of Criminology and Justice, I analyzed court decisions and correctional data and spoke with people in prison and young people involved in the justice system. In my doctoral research, I found that some people with a history of offending had developed a negative yet coherent and lasting sense of who they were. That finding led me to ask how even a firmly held identity might change. As I extend this work to juvenile correctional settings, I want to begin by asking young people, “Who do you want to become?”",
     about3:"That is why my doctoral dissertation analyzed the identities of people who had offended. I took the starting point of any intervention to be understanding how a person defines who they are. What I found was that negative identity is not simply an unstable state; even within a life of crime, there were stably organized identities. That raised the next question: can an identity that has already hardened be rebuilt in another direction? This is where the weight of my work shifted from describing identity to changing it, from “stop offending” to “who do you want to become?” I am now working to extend this question into juvenile reformatories. It is an early stage, still a matter of securing institutional cooperation, with a long way to go; my aim is to understand a young person not as a list of risk factors but as the self they want to become.",
     about4:"In my postdoctoral work I also pursue a different line of research, unrelated to crime: people and AI. I am defining dependence on AI as a psychological construct and developing a way to measure it. But what I ultimately ask lies beyond that: how dependence on AI changes what makes us human. The subjects differ, but the question converges on one thing. How do people understand themselves, and how do they change? Where I want my research to arrive is clear: to show, with evidence, that a person can rewrite their understanding of themselves and change for the better. People can change. I study that change.",
     eb_research:"Research interests",
@@ -434,7 +430,6 @@ const I18N = {
   ko:{
     brand:"조병철",
     motion_alt:"의자에서 일어서는 사람의 움직임이 여러 잔상으로 겹쳐 보인다.",
-    motion_caption:"AI 생성 이미지 · 장노출 습작",
     nav_cv:"영문 CV", cv_short:"영문 CV (PDF)", cv_long:"영문 이력서 (PDF)",
     nav_about:"소개", nav_research:"연구", nav_pubs:"논문·보고서", nav_teaching:"강의", nav_contact:"연락처",
     role:"전문연구원(박사후연구원) · 정체성과 교정교화",
