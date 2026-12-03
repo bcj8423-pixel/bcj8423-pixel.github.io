@@ -101,6 +101,7 @@ html[lang="ko"] #about .headline { line-height: 1.24; }
 .theme { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.3fr); gap: 1.45rem; padding-block: 1.45rem; border-bottom: 1px solid var(--rule); }
 .theme h3 { font: 600 clamp(1.18rem, 1.9vw, 1.52rem)/1.22 var(--sans); letter-spacing: -.035em; }
 .theme p { color: var(--muted); font-size: 1rem; line-height: 1.65; }
+.theme p + p { margin-top: .8rem; }
 .pub-links { display: grid; justify-items: start; gap: .4rem; margin-top: 1.75rem; }
 .pub-links a { color: var(--muted); font-size: .9375rem; }
 #publications .section-head { position: sticky; top: 6rem; }
@@ -264,8 +265,13 @@ footer { background: var(--ink); color: var(--paper); font-size: .875rem; }
         <div class="theme"><h3 data-k="t1_t"></h3><p data-k="t1_p"></p></div>
         <div class="theme"><h3 data-k="t2_t"></h3><p data-k="t2_p"></p></div>
         <div class="theme"><h3 data-k="t3_t"></h3><p data-k="t3_p"></p></div>
-        <div class="theme" id="ai-dependency"><h3 data-k="t4_t"></h3><p data-k="t4_p"></p></div>
-        <div class="theme" id="ai-and-self"><h3 data-k="t5_t"></h3><p data-k="t5_p"></p></div>
+        <div class="theme" id="ai-and-self">
+          <h3 id="ai-dependency" data-k="t4_t"></h3>
+          <div>
+            <p data-k="t4_p"></p>
+            <p data-k="t4_methods"></p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -414,10 +420,9 @@ const I18N = {
     t2_p:"To understand who returns to crime and who doesn't, I look at the changeable factors behind reoffending — criminogenic cognition, self-control, psychopathy, aggression, and self-efficacy for criminal versus law-abiding behavior. These are not ends in themselves, but clues for targeting identity-based change more precisely.",
     t3_t:"Morality, Punishment & the Social View of Offenders",
     t3_p:"How we judge and punish those who do wrong — third-party moral licensing, the way we see offenders — and how much a society's belief that people can change shapes their chance to return.",
-    t4_t:"Dependence on Generative AI",
-    t4_p:"When people regularly turn to AI for advice or comfort, what happens the next time they face a hard decision or a difficult conversation on their own? In interviews, I ask what people mean when they say they depend on AI, and whether they have tried doing without it. My colleagues and I are developing a measure of cognitive and socioemotional dependence and testing whether its questions capture the same experiences in Korea and the United States.",
-    t5_t:"AI and Self-Expression",
-    t5_p:"When does a letter written with AI still sound like me? I study how people use AI to work out what matters to them and to express thoughts they struggle to put into words. In fashion design, I also study how students’ plans to keep using AI tools relate to what they find useful or enjoyable and what worries them about copyright and privacy.",
+    t4_t:"Generative AI, the Self, and Authenticity",
+    t4_p:"As AI becomes part of how we think and make decisions, what happens to our sense of who we are? I study when AI helps us put our intentions into words or find the confidence to do something we have hesitated to try. I also ask when a choice we make with AI stops feeling like our own.",
+    t4_methods:"My starting point is dependence on AI. Through interviews and surveys, my colleagues and I are developing a measure of cognitive and socioemotional dependence for use in Korea and the United States. Two people might use AI equally often yet differ in how clearly they know themselves or how true they feel to their own values. I look at what each entrusts to AI and how they weigh its advice to understand where those differences might come from.",
     eb_pubs:"Publications", h_pubs:"Selected work",
     sub_articles:"Peer-reviewed articles", sub_conf:"Conference presentations", sub_wip:"Work in progress", sub_reports:"Research & policy reports", t_talk:"Talk", t_poster:"Poster",
     eb_grants:"Grants", h_grants:"Funding",
@@ -457,10 +462,9 @@ const I18N = {
     t2_p:"누가 다시 범죄로 돌아가는지 이해하기 위해, 바뀔 수 있는 요인들을 살핍니다. 범죄유발사고, 자기통제, 사이코패시, 공격성, 범죄 및 준법 행동 자기효능감 같은 것들이죠. 그 자체가 목적이 아니라, 정체성을 통한 변화를 더 정확히 겨냥하기 위한 단서로 봅니다.",
     t3_t:"도덕과 처벌, 그리고 범죄자를 보는 사회의 시선",
     t3_p:"우리가 잘못한 사람을 어떻게 판단하고 처벌하는지를 연구합니다. 제3자 도덕적 면허, 범죄자를 향한 시선, 그리고 '저 사람도 달라질 수 있다'는 사회의 믿음이 그의 복귀를 얼마나 좌우하는지를 봅니다.",
-    t4_t:"생성형 AI에 대한 의존",
-    t4_p:"평소 AI에 조언이나 위로를 구하던 사람이 혼자 결정을 내리거나 누군가와 어려운 대화를 나눠야 할 때는 어떨까요? 면담에서는 사람들이 어떤 경험을 ‘의존’이라고 부르는지, AI 없이 직접 해 봤을 때는 어땠는지 묻습니다. 동료들과 함께 인지적·사회정서적 의존을 측정할 척도를 개발하면서, 같은 문항이 한국과 미국에서 같은 경험을 포착하는지도 살피고 있습니다.",
-    t5_t:"AI와 자기표현",
-    t5_p:"AI와 함께 쓴 편지를 읽으며 ‘이건 내 말이다’라고 느끼는 건 언제일까요? 저는 AI와의 대화가 자신이 무엇을 중요하게 여기는지 알아가고, 말로 옮기기 어려웠던 생각을 표현하는 데 어떤 역할을 하는지 연구합니다. 패션 전공 학생들을 대상으로는 AI 디자인 도구의 유용성과 즐거움, 저작권과 개인정보에 대한 우려가 앞으로도 그 도구를 쓰고 싶은 마음과 어떻게 연결되는지 살핍니다.",
+    t4_t:"생성형 AI 사용과 자기이해·진정성",
+    t4_p:"생성형 AI와 함께 생각하고 결정하는 일이 일상이 되면, 내가 누구인지에 대한 감각은 어떻게 달라질까요? 저는 AI의 도움으로 내 뜻을 더 잘 표현하고 망설이던 일에 나설 자신감을 얻는 순간에 관심이 있습니다. AI와 함께 내린 결정이 어쩐지 내 것 같지 않은 순간에도 주목합니다.",
+    t4_methods:"이 질문을 풀어 가는 출발점은 AI 의존성입니다. 사용자 면담과 한국·미국의 설문 자료를 바탕으로, 생각을 정리하거나 감정을 다룰 때 AI에 기대는 경험을 측정할 척도를 개발하고 있습니다. AI를 비슷하게 자주 써도 무엇을 맡기고 그 답을 어떻게 받아들이느냐에 따라, 자신을 얼마나 분명히 이해하고 자신의 가치에 충실하게 산다고 느끼는지 살펴봅니다.",
     eb_pubs:"논문·보고서", h_pubs:"",
     sub_articles:"학술논문", sub_conf:"학술대회 발표", sub_wip:"진행 중 연구", sub_reports:"연구·정책 보고서", t_talk:"구두 발표", t_poster:"포스터",
     eb_grants:"연구비", h_grants:"",
