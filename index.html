@@ -425,7 +425,7 @@ const I18N = {
     c_aff_v:"Institute of Law and Psychology<br>Dongguk University<br>30 Pildong-ro 1-gil, Jung-gu, Seoul 04620, Korea",
     c_else:"Elsewhere",
     foot_loc:"Seoul, Republic of Korea",
-    t_review:"Under review", t_manual:"Manual"
+    t_review:"Under review", t_manual:"Manual", in_press:"In press"
   },
   ko:{
     brand:"조병철",
@@ -464,12 +464,14 @@ const I18N = {
     c_aff_v:"동국대학교 법심리연구소<br>서울특별시 중구 필동로1길 30 (04620)",
     c_else:"링크",
     foot_loc:"대한민국 서울",
-    t_review:"투고 중", t_manual:"매뉴얼"
+    t_review:"투고 중", t_manual:"매뉴얼", in_press:"게재 확정"
   }
 };
 
 // authors pre-bolded with <strong> on Cho
 const ARTICLES = [
+  { y:"in-press",
+    en:"<strong>Cho, B. C.</strong>, Kim, J. Y., Kim, H. R., Kwon, Y. J., & Jo, E. (in press). What Remains When the Tool Is Unavailable: Defining AI Dependency Beyond the Addiction Framework. <i>AI &amp; SOCIETY</i>." },
   { y:"2026", doi:"10.21193/kjspp.2026.40.4.004",
     en:"<strong>Cho, B. C.</strong>, & Park, S. W. (2026). Korean translation and validation of the Self-Efficacy for Criminal and Law-Abiding Behavior Questionnaire (K-SECLAB-Q). <i>Korean Journal of Social and Personality Psychology, 40</i>(4), 403–424.",
     ko:"<strong>조병철</strong>, 박선웅 (2026). 범죄 및 준법 행동 자기효능감 척도(SECLAB-Q)의 한국어 번역 및 타당화. <i>한국심리학회지: 사회 및 성격, 40</i>(4), 403–424." },
@@ -529,8 +531,6 @@ const WIP = [
     ko:"<i>누가 이기는가를 넘어서: 자기통제와 사이코패시 하위요인의 공격성 하위유형에 대한 차별적 예측 패턴</i> — 준비 중." },
   { en:"A study of how psychopathy facets in offenders shape subtypes of aggression through cognitive and affective empathy, in preparation.",
     ko:"범죄자의 사이코패시 하위요인이 인지적 공감과 정서적 공감을 매개로 공격성의 하위유형에 미치는 영향을 분석한 연구, 준비 중." },
-  { en:"<i>AI Dependency as a Psychological Construct: Definition and Differentiation Beyond the Addiction Framework</i> — conceptual paper, in preparation (SSK).",
-    ko:"<i>AI Dependency as a Psychological Construct: Definition and Differentiation Beyond the Addiction Framework</i> — 개념 논문, 준비 중 (SSK)." },
   { en:"Developing a multidimensional AI-dependency scale, comparing Korea and the United States (SSK).",
     ko:"한국과 미국을 비교해 다차원 AI 의존성 척도를 개발하는 진행 중 연구 (SSK)." },
   { en:"A technology-acceptance (TAM) study of how fashion students take up AI design tools — the roles of usefulness, enjoyment, and concerns about copyright and privacy. In preparation.",
@@ -616,10 +616,10 @@ function render(lang){
     const kciLink = a.kci ? '<a class="doi-id" href="'+a.kci+'">'+kciLabel+'</a>' : '';
     const doi = doiLink + kciLink;
     if (!articlesByYear.has(a.y)) articlesByYear.set(a.y, []);
-    articlesByYear.get(a.y).push('<li class="entry"><div class="what"><p class="ref">'+a[lang]+tag+'</p>'+doi+'</div></li>');
+    articlesByYear.get(a.y).push('<li class="entry"><div class="what"><p class="ref">'+(a[lang] ?? a.en)+tag+'</p>'+doi+'</div></li>');
   }
   document.getElementById('articles').innerHTML = Array.from(articlesByYear, ([year, items]) =>
-    '<h4 class="article-year" id="articles-'+year+'">'+year+'</h4>'+
+    '<h4 class="article-year" id="articles-'+year+'">'+(year === 'in-press' ? t.in_press : year)+'</h4>'+
     '<ul class="article-list" aria-labelledby="articles-'+year+'">'+items.join('')+'</ul>'
   ).join('');
 
